@@ -223,8 +223,9 @@ needs judging. What a competent model should do (merge the Jupiter answers, refu
 reported as a soft check, as a warning when it does not hold. A report (`.md` and `.json`) is rewritten after every step
 in `reports/`, and the exit code is 1 when a hard check failed.
 
-The live report of 2026-12-16 in `reports/` belongs to the previous contract (its one failed check was the balance
-measurement described above). This version changes the storage layout, so it needs a new deployment and a new live run.
+The latest continuous live report on Studionet (`reports/unison-e2e-2026-12-25T18-48-39.md` and `.json`) ran against
+contract `0xB43FFdcB7E869815c0094CDddCaD64a86bCC5E56`: 242 of 242 hard checks passed, 16 of 16 soft checks held, and
+all books closed balanced (`owed = 0`, `locked = 0`, `paid = deposited = 405000000000000000`) across 86 transactions.
 
 **Rehearsal without a network.** `bash tests/rehearse.sh` runs the same live script against `tests/rehearsal.py`, a local
 stand-in for Studionet in which the real contract code runs in direct mode behind a small HTTP API (fees are required,
