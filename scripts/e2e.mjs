@@ -616,8 +616,8 @@ async function signs() {
 async function timeout() {
   const rule = "Two answers match when they name the same planet.";
   // A: three players, one of them never reveals.   B: only two players join.
-  const a = await openRound(host, Q.silent, { rule, max: 4, commit: 240, reveal: 150, label: "open_round A (will lose a player)" });
-  const b = await openRound(host, Q.lone, { rule, max: 4, commit: 240, reveal: 150, label: "open_round B (will stay short of players)" });
+  const a = await openRound(host, Q.silent, { rule, max: 4, commit: 600, reveal: 420, label: "open_round A (will lose a player)" });
+  const b = await openRound(host, Q.lone, { rule, max: 4, commit: 600, reveal: 420, label: "open_round B (will stay short of players)" });
   if (a.id === null || b.id === null) return skip("the rounds could not be opened");
   const [A, B] = [a.id, b.id];
   for (const [g, ans] of [[p1, "Mars"], [p2, "the planet Mars"], [p3, "Venus"]]) await join(g, A, ans);

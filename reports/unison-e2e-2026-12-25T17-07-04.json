@@ -1,0 +1,577 @@
+{
+  "title": "Unison live test on Studionet",
+  "network": "studionet",
+  "rpc": "https://studio.genlayer.com/api",
+  "feePath": "v0.6",
+  "contract": "0x7C4D1C0A95062e30d5E91E16968a545F40C95922",
+  "startedAt": "2026-12-25T17:07:04.298Z",
+  "finishedAt": "2026-12-25T17:33:24.801Z",
+  "finished": true,
+  "accounts": {
+    "host": "0x91EF8AF341f7c23ECAE30F0F227B226b6480217D",
+    "player1": "0xaa06ece0514053c83F7A482928e5C7e28229eB05",
+    "player2": "0xFD1ab3674aff024BE43e8a543B70f0B6A1c0a256",
+    "player3": "0x65464EE5362bb463DB3aDe7542B7f986FBb8A26e",
+    "player4": "0xf642a451482CB8a9A286c73daBC59679071114fa",
+    "stranger": "0xCb38D5082dF4Bd20f0a4fEEd85B98c6288Ae8EB0"
+  },
+  "inputs": {
+    "scenarios": [
+      "timeout"
+    ],
+    "prize": "20000000000000000",
+    "stake": "5000000000000000"
+  },
+  "rounds": [
+    {
+      "scenario": "timeout",
+      "id": 9,
+      "state": "VOID",
+      "players": 2,
+      "agree": 0,
+      "focal": "",
+      "note": "Fewer than three players joined: the prize and every stake go back."
+    },
+    {
+      "scenario": "timeout",
+      "id": 8,
+      "state": "VOID",
+      "players": 3,
+      "agree": 0,
+      "focal": "",
+      "note": "Fewer than three answers were revealed: the prize goes back to the host."
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "setup",
+      "status": "ok",
+      "checks": [
+        {
+          "name": "the contract answers a read",
+          "ok": true,
+          "detail": "0x7C4D1C0A95062e30d5E91E16968a545F40C95922"
+        }
+      ],
+      "steps": [],
+      "notes": [
+        "using the existing contract 0x7C4D1C0A95062e30d5E91E16968a545F40C95922"
+      ]
+    },
+    {
+      "name": "timeout",
+      "status": "ok",
+      "checks": [
+        {
+          "name": "the round was added",
+          "ok": true,
+          "detail": "8 -> 9"
+        },
+        {
+          "name": "the round was added",
+          "ok": true,
+          "detail": "9 -> 10"
+        },
+        {
+          "name": "commit (player1) succeeds",
+          "ok": true,
+          "detail": "ACCEPTED / FINISHED_WITH_RETURN"
+        },
+        {
+          "name": "commit (player2) succeeds",
+          "ok": true,
+          "detail": "ACCEPTED / FINISHED_WITH_RETURN"
+        },
+        {
+          "name": "commit (player3) succeeds",
+          "ok": true,
+          "detail": "ACCEPTED / FINISHED_WITH_RETURN"
+        },
+        {
+          "name": "commit (player4) succeeds",
+          "ok": true,
+          "detail": "ACCEPTED / FINISHED_WITH_RETURN"
+        },
+        {
+          "name": "commit (player2) succeeds",
+          "ok": true,
+          "detail": "ACCEPTED / FINISHED_WITH_RETURN"
+        },
+        {
+          "name": "reveal before the commit window ends is refused by the contract",
+          "ok": true,
+          "detail": "ACCEPTED / FINISHED_WITH_ERROR"
+        },
+        {
+          "name": "reveal before the commit window ends changed no totals",
+          "ok": true,
+          "detail": "10/10/3/470000000000000000/405000000000000000/0/65000000000000000"
+        },
+        {
+          "name": "reveal in a round with fewer than three players is refused by the contract",
+          "ok": true,
+          "detail": "ACCEPTED / FINISHED_WITH_ERROR"
+        },
+        {
+          "name": "reveal in a round with fewer than three players changed no totals",
+          "ok": true,
+          "detail": "10/10/3/470000000000000000/405000000000000000/0/65000000000000000"
+        },
+        {
+          "name": "reveal (player1) succeeds",
+          "ok": true,
+          "detail": "ACCEPTED / FINISHED_WITH_RETURN"
+        },
+        {
+          "name": "reveal (player2) succeeds",
+          "ok": true,
+          "detail": "ACCEPTED / FINISHED_WITH_RETURN"
+        },
+        {
+          "name": "resolve while the reveal window is open and a player is missing is refused by the contract",
+          "ok": true,
+          "detail": "ACCEPTED / FINISHED_WITH_ERROR"
+        },
+        {
+          "name": "resolve while the reveal window is open and a player is missing changed no totals",
+          "ok": true,
+          "detail": "10/10/3/470000000000000000/405000000000000000/0/65000000000000000"
+        },
+        {
+          "name": "resolve round B (too few players: everybody is refunded) succeeds",
+          "ok": true,
+          "detail": "ACCEPTED / FINISHED_WITH_RETURN"
+        },
+        {
+          "name": "round 9 reached a final state",
+          "ok": true,
+          "detail": "VOID"
+        },
+        {
+          "name": "round 9: every seat was credited what the rules say",
+          "ok": true,
+          "detail": "5000000000000000,5000000000000000"
+        },
+        {
+          "name": "round 9: payouts add up to the prize plus the stakes",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "round 9: every account's credit moved by exactly its share",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "round 9: no verdict without a focal point",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "the books balance after round 9",
+          "ok": true,
+          "detail": "deposited 470000000000000000, paid 405000000000000000, owed 30000000000000000, locked 35000000000000000"
+        },
+        {
+          "name": "round B is void and nothing was forfeited",
+          "ok": true,
+          "detail": "VOID, forfeited 0"
+        },
+        {
+          "name": "resolve round A (two reveals: void, the silent player forfeits) succeeds",
+          "ok": true,
+          "detail": "ACCEPTED / FINISHED_WITH_RETURN"
+        },
+        {
+          "name": "no AI call was needed for a void round",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "round 8 reached a final state",
+          "ok": true,
+          "detail": "VOID"
+        },
+        {
+          "name": "round 8: every seat was credited what the rules say",
+          "ok": true,
+          "detail": "7500000000000000,7500000000000000,0"
+        },
+        {
+          "name": "round 8: payouts add up to the prize plus the stakes",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "round 8: every account's credit moved by exactly its share",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "round 8: no verdict without a focal point",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "the books balance after round 8",
+          "ok": true,
+          "detail": "deposited 470000000000000000, paid 405000000000000000, owed 65000000000000000, locked 0"
+        },
+        {
+          "name": "round A is void and the silent player's stake was forfeited",
+          "ok": true,
+          "detail": "VOID, forfeited 5000000000000000"
+        },
+        {
+          "name": "the two revealers each got their stake plus half the forfeit; the silent player got nothing",
+          "ok": true,
+          "detail": "7500000000000000,7500000000000000,0"
+        }
+      ],
+      "steps": [
+        {
+          "label": "open_round A (will lose a player)",
+          "fn": "open_round",
+          "caller": "host",
+          "value": "20000000000000000",
+          "expectedFail": false,
+          "expectedRefund": false,
+          "hash": "0x72d51439dc1019ab8f69e887ae1b2c4669be157839e001a339b2da112c25041b",
+          "ok": true,
+          "status": "ACCEPTED / FINISHED_WITH_RETURN"
+        },
+        {
+          "label": "open_round B (will stay short of players)",
+          "fn": "open_round",
+          "caller": "host",
+          "value": "20000000000000000",
+          "expectedFail": false,
+          "expectedRefund": false,
+          "hash": "0xa6325924dae08dd71caccb59a5cb1e7227c87e6f493a293a79d9e44a61ef0dc5",
+          "ok": true,
+          "status": "ACCEPTED / FINISHED_WITH_RETURN"
+        },
+        {
+          "label": "commit (player1)",
+          "fn": "commit",
+          "caller": "player1",
+          "value": "5000000000000000",
+          "expectedFail": false,
+          "expectedRefund": false,
+          "hash": "0x752a7a505b23b8020537518fff626584cecd054e609d7223cb8f14dc610885e3",
+          "ok": true,
+          "status": "ACCEPTED / FINISHED_WITH_RETURN"
+        },
+        {
+          "label": "commit (player2)",
+          "fn": "commit",
+          "caller": "player2",
+          "value": "5000000000000000",
+          "expectedFail": false,
+          "expectedRefund": false,
+          "hash": "0x7130a835a8da57603eecac970da948fb66babd46ad8916ef3ace26d8039b25da",
+          "ok": true,
+          "status": "ACCEPTED / FINISHED_WITH_RETURN"
+        },
+        {
+          "label": "commit (player3)",
+          "fn": "commit",
+          "caller": "player3",
+          "value": "5000000000000000",
+          "expectedFail": false,
+          "expectedRefund": false,
+          "hash": "0xb38b7cb23ff977725ddb98321515c437aac507619e7d22af4a4f6ce1467b4b15",
+          "ok": true,
+          "status": "ACCEPTED / FINISHED_WITH_RETURN"
+        },
+        {
+          "label": "commit (player4)",
+          "fn": "commit",
+          "caller": "player4",
+          "value": "5000000000000000",
+          "expectedFail": false,
+          "expectedRefund": false,
+          "hash": "0x42651b89ef5342bed7966f84bf3f49293342c5673ae2ffab64003b79e19e6ad8",
+          "ok": true,
+          "status": "ACCEPTED / FINISHED_WITH_RETURN"
+        },
+        {
+          "label": "commit (player2)",
+          "fn": "commit",
+          "caller": "player2",
+          "value": "5000000000000000",
+          "expectedFail": false,
+          "expectedRefund": false,
+          "hash": "0x4b67e3a084937c50a2714cd462a5ff8374e5ca4d4ab19cec225da9d4855b9d6d",
+          "ok": true,
+          "status": "ACCEPTED / FINISHED_WITH_RETURN"
+        },
+        {
+          "label": "reveal before the commit window ends",
+          "fn": "reveal",
+          "caller": "player1",
+          "value": "0",
+          "expectedFail": true,
+          "expectedRefund": false,
+          "hash": "0x8b0cf3ba0bc3d61f0894df7bb170d2078ad13ae06ea366d00a0c490641051953",
+          "ok": false,
+          "status": "ACCEPTED / FINISHED_WITH_ERROR"
+        },
+        {
+          "label": "reveal in a round with fewer than three players",
+          "fn": "reveal",
+          "caller": "player4",
+          "value": "0",
+          "expectedFail": true,
+          "expectedRefund": false,
+          "hash": "0xa9491292dd8129a60fa7b30df36410645c8db4be7e2d431dbbaebcc61f2d439f",
+          "ok": false,
+          "status": "ACCEPTED / FINISHED_WITH_ERROR"
+        },
+        {
+          "label": "reveal (player1)",
+          "fn": "reveal",
+          "caller": "player1",
+          "value": "0",
+          "expectedFail": false,
+          "expectedRefund": false,
+          "hash": "0x603f17804efa43073cf9f5a2303d71410c7b8ce890c8ce1411839fa100bb2e25",
+          "ok": true,
+          "status": "ACCEPTED / FINISHED_WITH_RETURN"
+        },
+        {
+          "label": "reveal (player2)",
+          "fn": "reveal",
+          "caller": "player2",
+          "value": "0",
+          "expectedFail": false,
+          "expectedRefund": false,
+          "hash": "0x7d15ef233bd47e3bcc89d05f427a2b9e0710855e24a49f85083700af71e670cf",
+          "ok": true,
+          "status": "ACCEPTED / FINISHED_WITH_RETURN"
+        },
+        {
+          "label": "resolve while the reveal window is open and a player is missing",
+          "fn": "resolve",
+          "caller": "stranger",
+          "value": "0",
+          "expectedFail": true,
+          "expectedRefund": false,
+          "hash": "0x9783bda8261a305f60e5d830336174b059fe7cf663acfc467ab470cde0b27314",
+          "ok": false,
+          "status": "ACCEPTED / FINISHED_WITH_ERROR"
+        },
+        {
+          "label": "resolve round B (too few players: everybody is refunded)",
+          "fn": "resolve",
+          "caller": "stranger",
+          "value": "0",
+          "expectedFail": false,
+          "expectedRefund": false,
+          "hash": "0xa8076d1a495458815ec0489c926b2ef0961995ed87d6c82203c77492a8d88504",
+          "ok": true,
+          "status": "ACCEPTED / FINISHED_WITH_RETURN"
+        },
+        {
+          "label": "resolve round A (two reveals: void, the silent player forfeits)",
+          "fn": "resolve",
+          "caller": "stranger",
+          "value": "0",
+          "expectedFail": false,
+          "expectedRefund": false,
+          "hash": "0xef2e3bc503505298c5ae5bc4dc6a7bdc0f8bff2558ffbb6e84a6132f475798f4",
+          "ok": true,
+          "status": "ACCEPTED / FINISHED_WITH_RETURN"
+        }
+      ]
+    },
+    {
+      "name": "wrap-up",
+      "status": "ok",
+      "checks": [
+        {
+          "name": "before host collects, the contract holds exactly what it owes and has locked",
+          "ok": true,
+          "soft": true,
+          "detail": "balance 65000000000000000, owed + locked 65000000000000000"
+        },
+        {
+          "name": "collect (host) succeeds",
+          "ok": true,
+          "detail": "ACCEPTED / FINISHED_WITH_RETURN"
+        },
+        {
+          "name": "host: credit cleared",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "host: the contract paid out exactly the credit",
+          "ok": true,
+          "detail": "credit 0.04 GEN, paid out 0.04 GEN"
+        },
+        {
+          "name": "host: balance rose by at least the credit minus a small network fee",
+          "ok": true,
+          "detail": "credit 0.04 GEN, gained 0.039873694749999177 GEN"
+        },
+        {
+          "name": "before player1 collects, the contract holds exactly what it owes and has locked",
+          "ok": true,
+          "soft": true,
+          "detail": "balance 25000000000000000, owed + locked 25000000000000000"
+        },
+        {
+          "name": "collect (player1) succeeds",
+          "ok": true,
+          "detail": "ACCEPTED / FINISHED_WITH_RETURN"
+        },
+        {
+          "name": "player1: credit cleared",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "player1: the contract paid out exactly the credit",
+          "ok": true,
+          "detail": "credit 0.0075 GEN, paid out 0.0075 GEN"
+        },
+        {
+          "name": "player1: balance rose by at least the credit minus a small network fee",
+          "ok": true,
+          "detail": "credit 0.0075 GEN, gained 0.007373694749999177 GEN"
+        },
+        {
+          "name": "before player2 collects, the contract holds exactly what it owes and has locked",
+          "ok": true,
+          "soft": true,
+          "detail": "balance 17500000000000000, owed + locked 17500000000000000"
+        },
+        {
+          "name": "collect (player2) succeeds",
+          "ok": true,
+          "detail": "ACCEPTED / FINISHED_WITH_RETURN"
+        },
+        {
+          "name": "player2: credit cleared",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "player2: the contract paid out exactly the credit",
+          "ok": true,
+          "detail": "credit 0.0125 GEN, paid out 0.0125 GEN"
+        },
+        {
+          "name": "player2: balance rose by at least the credit minus a small network fee",
+          "ok": true,
+          "detail": "credit 0.0125 GEN, gained 0.012373694749999177 GEN"
+        },
+        {
+          "name": "before player4 collects, the contract holds exactly what it owes and has locked",
+          "ok": true,
+          "soft": true,
+          "detail": "balance 5000000000000000, owed + locked 5000000000000000"
+        },
+        {
+          "name": "collect (player4) succeeds",
+          "ok": true,
+          "detail": "ACCEPTED / FINISHED_WITH_RETURN"
+        },
+        {
+          "name": "player4: credit cleared",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "player4: the contract paid out exactly the credit",
+          "ok": true,
+          "detail": "credit 0.005 GEN, paid out 0.005 GEN"
+        },
+        {
+          "name": "player4: balance rose by at least the credit minus a small network fee",
+          "ok": true,
+          "detail": "credit 0.005 GEN, gained 0.004873694749999177 GEN"
+        },
+        {
+          "name": "every credit was collected",
+          "ok": true,
+          "detail": "owed 0"
+        },
+        {
+          "name": "nothing is left locked in a round",
+          "ok": true,
+          "detail": "locked 0"
+        },
+        {
+          "name": "the contract paid out everything it took in",
+          "ok": true,
+          "detail": "paid 470000000000000000, deposited 470000000000000000"
+        },
+        {
+          "name": "the books balance at the end",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "steps": [
+        {
+          "label": "collect (host)",
+          "fn": "collect",
+          "caller": "host",
+          "value": "0",
+          "expectedFail": false,
+          "expectedRefund": false,
+          "hash": "0x8f3fac16105ef4afc950e2ccb004c660fc33c6f8dfe0b08cff2018f45481b7c1",
+          "ok": true,
+          "status": "ACCEPTED / FINISHED_WITH_RETURN"
+        },
+        {
+          "label": "collect (player1)",
+          "fn": "collect",
+          "caller": "player1",
+          "value": "0",
+          "expectedFail": false,
+          "expectedRefund": false,
+          "hash": "0xe20f5a8ed77f1fa200da5c09ff2727a87cf8e62aa5d9841f69c3db2bdd205c40",
+          "ok": true,
+          "status": "ACCEPTED / FINISHED_WITH_RETURN"
+        },
+        {
+          "label": "collect (player2)",
+          "fn": "collect",
+          "caller": "player2",
+          "value": "0",
+          "expectedFail": false,
+          "expectedRefund": false,
+          "hash": "0xd0674b3d1a81a8313252dd252e51cdf59e130f512a44e404b1f98a88c63092c6",
+          "ok": true,
+          "status": "ACCEPTED / FINISHED_WITH_RETURN"
+        },
+        {
+          "label": "collect (player4)",
+          "fn": "collect",
+          "caller": "player4",
+          "value": "0",
+          "expectedFail": false,
+          "expectedRefund": false,
+          "hash": "0x59e8f95d4d53144803b060adedd1d2b4e2aba03d6bbe08c40c59020f18f6747e",
+          "ok": true,
+          "status": "ACCEPTED / FINISHED_WITH_RETURN"
+        }
+      ],
+      "notes": [
+        "final: 10 rounds (3 focused, 1 scattered, 4 void, 2 cancelled), 10 audits, 3 referee calls"
+      ]
+    }
+  ],
+  "summary": {
+    "checks": 54,
+    "passed": 54,
+    "failed": 0,
+    "soft": 4,
+    "softHeld": 4,
+    "transactions": 18,
+    "skipped": 0
+  }
+}
